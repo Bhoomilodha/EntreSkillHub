@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EntreSkill Hub - Skill-to-Startup Platform</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Empower every skilled individual to launching, run and grow a micro-business. AI-generated business roadmaps, learning resources and mentorship.">
+  <meta name="keywords" content="micro-business, entrepreneurship, skill monetizing, business plan, mentorship, roadmaps">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== 1. LOGIN & ONBOARDING PAGE ==================== -->
+  <div id="login-page" class="login-container">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon">E</div>
+        <h1>EntreSkill Hub</h1>
+      </div>
+      <p class="subtitle" id="auth-subtitle">Turn Your Skills Into a Startup. Starting Today.</p>
+      
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group" id="signup-name-group" style="display: none;">
+          <label class="form-label" for="login-name">Full Name</label>
+          <input type="text" id="login-name" class="form-input" placeholder="Rakesh Kumar">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="name@example.com" required value="aspiring@entreskill.com">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required value="password123">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Select Your Role</label>
+          <div class="login-role-selector">
+            <button type="button" id="role-user-btn" class="role-tab active" onclick="setLoginRole('user')">User</button>
+            <button type="button" id="role-mentor-btn" class="role-tab" onclick="setLoginRole('mentor')">Mentor</button>
+            <button type="button" id="role-admin-btn" class="role-tab" onclick="setLoginRole('admin')">Admin</button>
+          </div>
+        </div>
+        
+        <button type="submit" id="submit-auth-btn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Start Your Journey</button>
+      </form>
+      
+      <div class="login-divider">Or continue with</div>
+      
+      <button class="btn btn-secondary social-login-btn" onclick="mockGoogleLogin()">
+        <svg style="width: 18px; height: 18px; margin-right: 8px;" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        Sign in with Google
+      </button>
+      
+      <p class="footer-text" id="auth-toggle-footer">New here? <a href="#" onclick="toggleAuthForm(event)">Create Account</a></p>
+    </div>
+  </div>
+
+
+  <!-- ==================== 2. MAIN APPLICATION SHELL ==================== -->
+  <div id="main-app" class="app-container" style="display: none;">
+    
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon">E</div>
+          <span>EntreSkill Hub</span>
+        </div>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active" id="nav-dashboard">
+          <a href="#" class="sidebar-link" data-title="Dashboard" onclick="switchView('dashboard')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-roadmap" data-role="user">
+          <a href="#" class="sidebar-link" data-title="AI Roadmap" onclick="switchView('roadmap')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+            <span>AI Roadmap</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-ideas" data-role="user mentor">
+          <a href="#" class="sidebar-link" data-title="Business Ideas" onclick="switchView('ideas')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Business Ideas</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-learn" data-role="user mentor">
+          <a href="#" class="sidebar-link" data-title="Learning Library" onclick="switchView('learn')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"></path></svg>
+            <span>Learning Library</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-mentors" data-role="user admin">
+          <a href="#" class="sidebar-link" data-title="Mentor Directory" onclick="switchView('mentors')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Mentors</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-forum">
+          <a href="#" class="sidebar-link" data-title="Community" onclick="switchView('forum')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>Community Forum</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-chat">
+          <a href="#" class="sidebar-link" data-title="Chat Support" onclick="switchView('chat')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <span>Chat Support</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-calendar">
+          <a href="#" class="sidebar-link" data-title="Calendar" onclick="switchView('calendar')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Calendar</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-submit-project" data-role="user">
+          <a href="#" class="sidebar-link" data-title="Submit Project" onclick="switchView('submit-project')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+            <span>Submit Project</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-faqs">
+          <a href="#" class="sidebar-link" data-title="FAQs" onclick="switchView('faqs')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>FAQs</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-jobs" data-role="user mentor">
+          <a href="#" class="sidebar-link" data-title="Job Portal" onclick="switchView('jobs')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <span>Job Portal</span>
+          </a>
+        </li>
+        <li class="sidebar-item" id="nav-admin" data-role="admin">
+          <a href="#" class="sidebar-link" data-title="Admin Panel" onclick="switchView('admin')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+            <span>Admin Panel</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <button id="toggle-sidebar" class="collapse-btn" onclick="toggleSidebar()">◀</button>
+      </div>
+    </aside>
+
+    <!-- Main Layout Container (Top Bar + Main View Scrollable Context) -->
+    <div class="main-layout">
+      
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="page-title" class="breadcrumb">Dashboard</h2>
+        </div>
+        
+        <div class="topbar-right">
+          <!-- Global Search -->
+          <div class="search-bar-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" class="search-input" placeholder="Search roadmaps, mentors, resources..." oninput="handleGlobalSearch(this.value)">
+          </div>
+
+          <!-- XP & Streak Display -->
+          <div class="xp-streak-indicator">
+            <span class="xp-stat" title="XP Points">
+              <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l7.5 13H4.5L12 6z"/></svg>
+              <span id="user-xp-display">350</span> XP
+            </span>
+            <span class="streak-stat" title="Streak days">
+              🔥 <span id="user-streak-display">5</span> Days
+            </span>
+          </div>
+
+          <!-- Notification Bell -->
+          <button class="icon-btn" onclick="alert('No new notifications!')">
+            <svg style="width:22px; height:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notification-dot"></span>
+          </button>
+
+          <!-- User Menu Dropdown -->
+          <div class="user-profile-menu" onclick="toggleProfileDropdown(event)">
+            <div id="user-avatar" class="avatar">R</div>
+            <div class="user-info-text">
+              <span id="user-display-name" class="user-name">Rakesh Kumar</span>
+              <span id="user-display-role" class="user-role">User</span>
+            </div>
+            <svg style="width:16px; height:16px; margin-left: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          
+          <div id="profile-dropdown-menu" class="profile-dropdown">
+            <button class="dropdown-item" onclick="switchView('profile')">View Profile</button>
+            <button class="dropdown-item" onclick="switchView('settings')">Settings</button>
+            <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 6px 0;">
+            <button class="dropdown-item" onclick="handleLogout()" style="color: var(--accent-red);">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Main View Window -->
+      <main class="content-wrapper">
+
+        <!-- ==================== VIEW: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="page-view active">
+          <!-- Welcome banner -->
+          <div class="welcome-hero">
+            <h2 id="welcome-message">Welcome back, Rakesh!</h2>
+            <p id="welcome-subtitle">Your micro-business journey is moving fast. You're in the top 10% of local creators this week! Continue tracking your roadmaps below.</p>
+            <button id="hero-wizard-cta" class="btn btn-green" style="margin-top: 16px;" onclick="startSkillProfiling()">Get AI Roadmap</button>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Left Side widgets -->
+            <div class="dashboard-left">
+              
+              <!-- USER ROLE WIDGETS -->
+              <div class="user-dashboard-elements">
+                <div class="dashboard-widget">
+                  <div class="widget-title">
+                    <span>Active Roadmap Progress</span>
+                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;" onclick="switchView('roadmap')">View Roadmap</button>
+                  </div>
+                  <div class="card progress-card">
+                    <div class="progress-ring-container">
+                      <svg width="90" height="90">
+                        <circle class="progress-ring-circle" stroke="#E5E7EB" stroke-width="8" fill="transparent" r="36" cx="45" cy="45"/>
+                        <circle id="dashboard-progress-ring" class="progress-ring-circle" stroke="#16A34A" stroke-width="8" stroke-dasharray="226.19" stroke-dashoffset="135.7" fill="transparent" r="36" cx="45" cy="45"/>
+                      </svg>
+                      <div class="progress-ring-text" id="dashboard-progress-percent">40%</div>
+                    </div>
+                    <div class="progress-details">
+                      <h4 id="active-roadmap-title">Organic Bakery Startup</h4>
+                      <p>Currently in: <strong>Phase 2 — Build Your Foundation</strong></p>
+                      <span class="badge badge-indigo" id="active-roadmap-phase-count">2 / 5 Phases Completed</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dashboard-widget">
+                  <div class="widget-title">
+                    <span>Bookmarked Business Ideas</span>
+                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;" onclick="switchView('ideas')">Explore More</button>
+                  </div>
+                  <div class="ideas-grid" id="dashboard-saved-ideas-list">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- MENTOR ROLE WIDGETS -->
+              <div class="mentor-dashboard-elements" style="display: none;">
+                <div class="dashboard-widget">
+                  <div class="widget-title">Active Mentees (Session Tracker)</div>
+                  <div class="card" style="padding: 0; overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                      <thead>
+                        <tr style="background-color: var(--background); border-bottom: 1px solid var(--border-color);">
+                          <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Name</th>
+                          <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Business Idea</th>
+                          <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Status</th>
+                          <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Last Session</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style="border-bottom: 1px solid var(--border-color-light);">
+                          <td style="padding: 14px 20px; font-weight: 600;">Amit Patel</td>
+                          <td style="padding: 14px 20px;">Eco-Friendly Clay Pottery Shop</td>
+                          <td style="padding: 14px 20px;"><span class="badge badge-green">Phase 3</span></td>
+                          <td style="padding: 14px 20px; color: var(--text-muted);">May 28, 2026</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color-light);">
+                          <td style="padding: 14px 20px; font-weight: 600;">Priya Sharma</td>
+                          <td style="padding: 14px 20px;">Home Boutique & Tailoring</td>
+                          <td style="padding: 14px 20px;"><span class="badge badge-indigo">Phase 1</span></td>
+                          <td style="padding: 14px 20px; color: var(--text-muted);">Yesterday</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ADMIN ROLE WIDGETS -->
+              <div class="admin-dashboard-elements" style="display: none;">
+                <div class="stats-grid">
+                  <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(79, 70, 229, 0.1); color: var(--primary-indigo);">👥</div>
+                    <div class="stat-info">
+                      <h5>Total Users</h5>
+                      <p class="val">5,280</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(22, 163, 74, 0.1); color: var(--accent-green);">🤖</div>
+                    <div class="stat-info">
+                      <h5>Roadmaps Created</h5>
+                      <p class="val">3,124</p>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(13, 148, 136, 0.1); color: var(--accent-teal);">🤝</div>
+                    <div class="stat-info">
+                      <h5>Booked Sessions</h5>
+                      <p class="val">421</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Side widgets (Badges, community highlights) -->
+            <div class="dashboard-right">
+              
+              <div class="dashboard-widget">
+                <div class="widget-title">Earned Badges</div>
+                <div class="card" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;" id="dashboard-badges-list">
+                  <!-- Badges shown dynamically -->
+                </div>
+              </div>
+
+              <div class="dashboard-widget">
+                <div class="widget-title">Community Leaderboard</div>
+                <div class="leaderboard-widget" style="border: 0; padding: 0;">
+                  <div class="leaderboard-list" id="dashboard-leaderboard">
+                    <!-- Dynamically populated -->
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: SKILL PROFILING WIZARD ==================== -->
+        <section id="view-profiling" class="page-view">
+          <div class="wizard-container">
+            <div class="wizard-header">
+              <h2 class="wizard-title">Create Your Profile</h2>
+              <p class="text-muted">Tell us about yourself so we can recommend customized business ideas and generate roadmaps.</p>
+              
+              <!-- Progress steps -->
+              <div class="wizard-progress-bar">
+                <div id="wizard-progress-fill" class="wizard-progress-fill"></div>
+                <div class="wizard-step-dot active" data-step="1">1</div>
+                <div class="wizard-step-dot" data-step="2">2</div>
+                <div class="wizard-step-dot" data-step="3">3</div>
+                <div class="wizard-step-dot" data-step="4">4</div>
+                <div class="wizard-step-dot" data-step="5">5</div>
+              </div>
+            </div>
+
+            <div class="card" style="padding: 40px; margin-bottom: 24px;">
+              <!-- Step 1: Skills selector -->
+              <div class="wizard-step-content active" id="wizard-step-1">
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">What skills do you possess?</h3>
+                <p class="text-muted" style="font-size: 14px;">Select all skills you are proficient in. We will use these to recommend businesses.</p>
+                <div class="tag-cloud" id="wizard-skills-cloud">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+
+              <!-- Step 2: Interests -->
+              <div class="wizard-step-content" id="wizard-step-2">
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">What type of business excites you?</h3>
+                <p class="text-muted" style="font-size: 14px;">Select the business structures or categories you'd prefer to build.</p>
+                <div class="wizard-options-grid" id="wizard-interests-grid">
+                  <!-- Generated dynamically -->
+                </div>
+              </div>
+
+              <!-- Step 3: Location context -->
+              <div class="wizard-step-content" id="wizard-step-3">
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Where will your business run?</h3>
+                <p class="text-muted" style="font-size: 14px;">Location shapes regulatory requirements and local market demand patterns.</p>
+                <div class="wizard-options-grid" id="wizard-location-grid">
+                  <div class="wizard-option-card" onclick="selectWizardLocation('urban', this)">
+                    <h4>🌆 Urban City Center</h4>
+                    <p>High population density, strong digital presence, fast-paced retail & delivery services.</p>
+                  </div>
+                  <div class="wizard-option-card" onclick="selectWizardLocation('rural', this)">
+                    <h4>🌾 Rural / Semi-Urban</h4>
+                    <p>Agricultural links, local community trading, cottage crafts, specific trade skills.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4: Budget & Availability -->
+              <div class="wizard-step-content" id="wizard-step-4">
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">What resources can you commit?</h3>
+                <p class="text-muted" style="font-size: 14px;">Budget and weekly hour commitment will filter and build your roadmap schedules.</p>
+                
+                <div class="form-group" style="margin-top: 24px;">
+                  <label class="form-label" for="wizard-budget">Starting Capital (INR)</label>
+                  <select id="wizard-budget" class="form-input" style="background-color: var(--background);">
+                    <option value="low">Under ₹10,000 (Micro-budget)</option>
+                    <option value="medium" selected>₹10,000 - ₹50,000 (Medium scale)</option>
+                    <option value="high">₹50,000+ (Investment-driven)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wizard-time">Weekly Commitment</label>
+                  <select id="wizard-time" class="form-input" style="background-color: var(--background);">
+                    <option value="part">Part-Time (10 - 20 hours/week)</option>
+                    <option value="full" selected>Full-Time (40+ hours/week)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Step 5: Match Summary -->
+              <div class="wizard-step-content" id="wizard-step-5">
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Profile Complete!</h3>
+                <p class="text-muted" style="font-size: 14px; margin-bottom: 24px;">Our AI engine has structured your answers. Let's explore your matched business ideas.</p>
+                <div style="font-size: 64px; margin-bottom: 20px;">🚀</div>
+                <h4 id="wizard-summary-skills-text" style="font-size: 16px; font-weight: 700; color: var(--text-primary);">Skills: Food Preparation, Tailoring</h4>
+              </div>
+            </div>
+
+            <div class="wizard-footer">
+              <button id="wizard-back-btn" class="btn btn-secondary" onclick="wizardBack()" style="visibility: hidden;">Back</button>
+              <button id="wizard-next-btn" class="btn btn-primary" onclick="wizardNext()">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: AI ROADMAP GENERATOR ==================== -->
+        <section id="view-roadmap" class="page-view">
+          <div class="roadmap-generator-layout">
+            
+            <!-- Left inputs card -->
+            <div class="card roadmap-generator-config">
+              <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--text-primary);">Configure Roadmap</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="roadmap-select-idea">Select Business Idea</label>
+                <select id="roadmap-select-idea" class="form-input" onchange="loadPrefilledInputs(this.value)">
+                  <!-- Loaded dynamically -->
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Active Skills</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="roadmap-active-skills">
+                  <span class="badge badge-indigo">Cooking</span>
+                  <span class="badge badge-indigo">Baking</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="roadmap-budget">Capital Budget</label>
+                <input type="text" id="roadmap-budget" class="form-input" value="₹15,000">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="roadmap-hours">Commitment</label>
+                <input type="text" id="roadmap-hours" class="form-input" value="Full-time">
+              </div>
+
+              <button class="btn btn-primary" style="width:100%; margin-top: 10px;" onclick="generateRoadmap()">Generate Roadmap</button>
+            </div>
+
+            <!-- Right display area -->
+            <div class="roadmap-main-display">
+              <!-- Empty state before generation -->
+              <div id="roadmap-empty" class="card roadmap-generator-empty">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+                <h3>Generate Your Business Plan</h3>
+                <p class="text-muted" style="max-width: 400px; font-size: 14px;">Select a business idea on the left and trigger the AI generator to build your customized 5-phase execution plan.</p>
+              </div>
+
+              <!-- Content displayed during/after generation -->
+              <div id="roadmap-content" style="display: none;">
+                <div class="card" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: var(--text-primary);" id="roadmap-display-title">Bakery Startup Plan</h2>
+                    <p class="text-muted" style="font-size: 14px;">Created by AI Roadmap Engine. Customize and check milestones as you progress.</p>
+                  </div>
+                  <button class="btn btn-secondary" onclick="simulateExport()">
+                    📥 Export PDF
+                  </button>
+                </div>
+                
+                <!-- Streaming Loader Indicator -->
+                <div id="roadmap-loader" class="streaming-loader" style="display: none; margin-bottom: 20px;">
+                  <div class="dot-pulse"></div>
+                  <div class="dot-pulse"></div>
+                  <div class="dot-pulse"></div>
+                  <span id="roadmap-loader-text">AI is validating your idea...</span>
+                </div>
+
+                <!-- Stream phases output -->
+                <div id="roadmap-phases-container" class="stream-container">
+                  <!-- Dynamically appended phases -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: BUSINESS IDEAS ==================== -->
+        <section id="view-ideas" class="page-view">
+          <div class="filters-row">
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary);">Matched Business Ideas</h3>
+            <div class="filter-group">
+              <select class="filter-select" id="ideas-difficulty-filter" onchange="filterIdeas()">
+                <option value="all">All Difficulties</option>
+                <option value="easy">Beginner Friendly</option>
+                <option value="medium">Intermediate</option>
+                <option value="hard">Advanced</option>
+              </select>
+              <select class="filter-select" id="ideas-cost-filter" onchange="filterIdeas()">
+                <option value="all">All Capital Budgets</option>
+                <option value="low">Under ₹15,000</option>
+                <option value="medium">₹15,000 - ₹50,000</option>
+                <option value="high">₹50,000+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ideas-grid" id="business-ideas-list">
+            <!-- Grid of ideas loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: LEARNING LIBRARY ==================== -->
+        <section id="view-learn" class="page-view">
+          <div class="filters-row">
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary);">Curated Skill Training</h3>
+            <div class="filter-group">
+              <select class="filter-select" id="learn-type-filter" onchange="filterResources()">
+                <option value="all">All Media</option>
+                <option value="video">Videos</option>
+                <option value="article">Articles & Guides</option>
+                <option value="checklist">Worksheets</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="library-grid" id="learning-resources-list">
+            <!-- Dynamically populated resource cards -->
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: MENTOR DIRECTORY ==================== -->
+        <section id="view-mentors" class="page-view">
+          <div class="filters-row">
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary);">Verified Industry Mentors</h3>
+            <div class="filter-group">
+              <select class="filter-select" id="mentor-expertise-filter" onchange="filterMentors()">
+                <option value="all">All Expertise</option>
+                <option value="business">Business Setup</option>
+                <option value="marketing">Marketing & Branding</option>
+                <option value="finance">Legal & Finance</option>
+                <option value="food">Culinary & Hospitality</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mentors-grid" id="mentor-directory-list">
+            <!-- Dynamically populated cards -->
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: COMMUNITY FORUM ==================== -->
+        <section id="view-forum" class="page-view">
+          <div class="filters-row">
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary);">Entrepreneurs Forum</h3>
+            <button class="btn btn-primary" onclick="openThreadComposer()">Create Post</button>
+          </div>
+
+          <div class="forum-layout">
+            <div class="forum-threads" id="forum-threads-list">
+              <!-- Thread list populated dynamically -->
+            </div>
+            
+            <div class="forum-sidebar">
+              <div class="leaderboard-widget">
+                <h4 style="font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Top Contributors</h4>
+                <div class="leaderboard-list" id="forum-leaderboard">
+                  <!-- Dynamically populated list -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: CHAT SUPPORT ==================== -->
+        <section id="view-chat" class="page-view">
+          <div class="chat-container">
+            <div class="chat-header">
+              <div class="avatar">AI</div>
+              <div>
+                <h4 style="font-size: 15px; font-weight: 700; color: var(--text-primary);">AI Business Coach</h4>
+                <p style="font-size: 12px; color: var(--accent-green-dark); font-weight: 600;">● Online 24/7</p>
+              </div>
+            </div>
+            <div class="chat-messages" id="chat-messages-box">
+              <div class="chat-message bot">
+                Hello! I am your AI Business Coach. Ask me any question about legal setup, local marketing, or validating your business idea.
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input-field" class="chat-input" placeholder="Type your query here..." onkeypress="handleChatKeyPress(event)">
+              <button class="btn btn-primary" style="padding: 10px 20px;" onclick="sendChatMessage()">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: CALENDAR ==================== -->
+        <section id="view-calendar" class="page-view">
+          <div class="calendar-widget">
+            <div class="calendar-header-month">
+              <h3 style="font-weight: 700;" id="calendar-month-year">June 2026</h3>
+              <button class="btn btn-secondary" onclick="alert('Session scheduling is automated! Filter by Mentor Directory to book.')">Book Session</button>
+            </div>
+            <div class="calendar-grid" id="calendar-days-grid">
+              <!-- Dynamically built calendar -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: SUBMIT PROJECT ==================== -->
+        <section id="view-submit-project" class="page-view">
+          <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px; color: var(--text-primary);">Submit Business Verification Project</h3>
+            <p class="text-muted" style="font-size: 14px; margin-bottom: 24px;">Upload your business checklist files or evidence (e.g. registration documents, customer survey receipts) for review by local admins.</p>
+            
+            <form onsubmit="handleSubmitProject(event)">
+              <div class="form-group">
+                <label class="form-label" for="project-title">Startup Project Name</label>
+                <input type="text" id="project-title" class="form-input" placeholder="e.g. Rakesh's Organic Bakery" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="project-milestone">Target Roadmap Milestone</label>
+                <select id="project-milestone" class="form-input" style="background-color: var(--background);">
+                  <option value="1">Phase 1: Completed Idea Validation Worksheet</option>
+                  <option value="2">Phase 2: Business Setup Checklist</option>
+                  <option value="3">Phase 3: Business Registration proof</option>
+                  <option value="4">Phase 4: First revenue sale evidence</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Upload Proof Document</label>
+                <div style="border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 30px; text-align: center; cursor: pointer; background-color: var(--background);" onclick="alert('File selector simulation triggered. Choose your worksheet PDF!')">
+                  <span style="font-size: 32px; display: block; margin-bottom: 10px;">📁</span>
+                  <span style="font-size: 14px; font-weight: 600; color: var(--primary-indigo);">Click to Browse Files</span>
+                  <p class="text-muted" style="font-size: 12px; margin-top: 4px;">PDF, PNG or JPG files up to 10MB</p>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Milestone Project</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: FAQS ==================== -->
+        <section id="view-faqs" class="page-view">
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--text-primary);">Frequently Asked Questions</h3>
+          <div class="faq-accordion" id="faq-accordion-list">
+            <!-- Populate dynamically -->
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: JOB PORTAL ==================== -->
+        <section id="view-jobs" class="page-view">
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--text-primary);">Local Skill Jobs & Gigs</h3>
+          <div class="jobs-list" id="jobs-list-container">
+            <!-- Dynamically populated jobs list -->
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: PROFILE ==================== -->
+        <section id="view-profile" class="page-view">
+          <div class="card" style="max-width: 700px; margin: 0 auto; text-align: center;">
+            <div class="mentor-avatar" style="width: 100px; height: 100px; font-size: 40px; margin-bottom: 16px;" id="profile-card-avatar">R</div>
+            <h2 style="font-size: 22px; font-weight: 800; color: var(--text-primary);" id="profile-card-name">Rakesh Kumar</h2>
+            <p class="badge badge-indigo" style="margin-top: 8px;" id="profile-card-role">User Profile</p>
+            
+            <p class="text-muted" style="font-size: 14px; max-width: 500px; margin: 16px auto 24px;">
+              Aspiring entrepreneur focusing on food services and tailoring micro-businesses. Dedicated to launch a home-based business this quarter.
+            </p>
+
+            <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 20px 0;">
+              <div>
+                <span style="display: block; font-size: 24px; font-weight: 800; color: var(--primary-indigo);" id="profile-card-xp">350</span>
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">XP POINTS</span>
+              </div>
+              <div style="border-left: 1px solid var(--border-color); padding-left: 20px;">
+                <span style="display: block; font-size: 24px; font-weight: 800; color: #EA580C;" id="profile-card-streak">5</span>
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">DAILY STREAK</span>
+              </div>
+              <div style="border-left: 1px solid var(--border-color); padding-left: 20px;">
+                <span style="display: block; font-size: 24px; font-weight: 800; color: var(--accent-green-dark);" id="profile-card-badges-count">3</span>
+                <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">BADGES EARNED</span>
+              </div>
+            </div>
+
+            <h4 style="font-weight: 700; text-align: left; margin-bottom: 12px; color: var(--text-primary);">Skills Registered</h4>
+            <div class="tag-cloud" id="profile-card-skills" style="justify-content: flex-start; margin-bottom: 30px;">
+              <!-- Loaded dynamically -->
+            </div>
+
+            <h4 style="font-weight: 700; text-align: left; margin-bottom: 12px; color: var(--text-primary);">My Badges</h4>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;" id="profile-card-badges-grid">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: ADMIN PANEL ==================== -->
+        <section id="view-admin" class="page-view">
+          <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--text-primary);">Admin Management Portal</h3>
+          
+          <div class="dashboard-widget">
+            <div class="widget-title">Pending Mentor Verification Queue</div>
+            <div class="card" style="padding: 0; overflow: hidden;">
+              <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                  <tr style="background-color: var(--background); border-bottom: 1px solid var(--border-color);">
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Name</th>
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Expertise</th>
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Experience</th>
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted); text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-mentor-queue">
+                  <tr style="border-bottom: 1px solid var(--border-color-light);" id="admin-mentor-row-1">
+                    <td style="padding: 14px 20px; font-weight: 600;">Dr. Anil Joshi</td>
+                    <td style="padding: 14px 20px;">Micro-Finance & Legal Setup</td>
+                    <td style="padding: 14px 20px;">12 Years</td>
+                    <td style="padding: 14px 20px; text-align: right;">
+                      <button class="btn btn-green" style="padding: 6px 12px; font-size: 13px;" onclick="approveMentor(1)">Approve</button>
+                      <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px; color: var(--accent-red); margin-left: 6px;" onclick="rejectMentor(1)">Reject</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard-widget" style="margin-top: 30px;">
+            <div class="widget-title">Pending Resource Upload Approvals</div>
+            <div class="card" style="padding: 0; overflow: hidden;">
+              <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                  <tr style="background-color: var(--background); border-bottom: 1px solid var(--border-color);">
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Title</th>
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Category</th>
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted);">Uploaded By</th>
+                    <th style="padding: 14px 20px; font-size: 13px; color: var(--text-muted); text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-resource-queue">
+                  <tr style="border-bottom: 1px solid var(--border-color-light);" id="admin-res-row-1">
+                    <td style="padding: 14px 20px; font-weight: 600;">GST Basics for Small Trade Shops</td>
+                    <td style="padding: 14px 20px;">Finance</td>
+                    <td style="padding: 14px 20px;">Mentor Meera</td>
+                    <td style="padding: 14px 20px; text-align: right;">
+                      <button class="btn btn-green" style="padding: 6px 12px; font-size: 13px;" onclick="approveResource(1)">Approve</button>
+                      <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px; color: var(--accent-red); margin-left: 6px;" onclick="rejectResource(1)">Reject</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: SETTINGS ==================== -->
+        <section id="view-settings" class="page-view">
+          <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px; color: var(--text-primary);">Account Settings</h3>
+            <p class="text-muted" style="font-size: 14px; margin-bottom: 24px;">Update your personal profile, login details, and business settings.</p>
+            
+            <form onsubmit="handleSaveSettings(event)">
+              <div class="form-group">
+                <label class="form-label" for="settings-name">Full Name</label>
+                <input type="text" id="settings-name" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settings-email">Email Address</label>
+                <input type="email" id="settings-email" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settings-password">New Password (leave blank to keep current)</label>
+                <input type="password" id="settings-password" class="form-input" placeholder="••••••••">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settings-streak">Daily Login Streak (demo counter)</label>
+                <input type="number" id="settings-streak" class="form-input" min="0" required>
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 24px;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Save Changes</button>
+                <button type="button" class="btn btn-secondary" onclick="switchView('dashboard')">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ==================== 3. MODAL: BOOK MENTOR SESSION ==================== -->
+  <div id="booking-modal" class="modal-overlay" onclick="closeBookingModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeBookingModal()">&times;</span>
+      <h3 id="booking-modal-title" class="modal-title">Book Session with Mentor</h3>
+      
+      <p class="text-muted" style="font-size: 14px; margin-bottom: 18px;">Select a date and available time slot for your mentoring call. The mentor will contact you via your registered email/phone.</p>
+      
+      <div class="form-group">
+        <label class="form-label" for="booking-date">Select Date</label>
+        <input type="date" id="booking-date" class="form-input" min="2026-06-01" value="2026-06-05">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Available Slots</label>
+        <div class="calendar-slots">
+          <div class="slot-item" onclick="selectSlot(this)">10:00 AM</div>
+          <div class="slot-item" onclick="selectSlot(this)">11:30 AM</div>
+          <div class="slot-item" onclick="selectSlot(this)">02:00 PM</div>
+          <div class="slot-item" onclick="selectSlot(this)">04:30 PM</div>
+          <div class="slot-item" onclick="selectSlot(this)">06:00 PM</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="confirmBooking()">Confirm Book Session</button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MODAL: CREATE FORUM POST ==================== -->
+  <div id="forum-modal" class="modal-overlay" onclick="closeForumModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeForumModal()">&times;</span>
+      <h3 class="modal-title">Create Forum Post</h3>
+      
+      <form class="post-composer-form" onsubmit="submitForumPost(event)">
+        <div class="form-group">
+          <label class="form-label" for="forum-post-title">Discussion Title</label>
+          <input type="text" id="forum-post-title" class="form-input" placeholder="e.g. What permits do I need for selling pickles?" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="forum-post-category">Category</label>
+          <select id="forum-post-category" class="form-input" style="background-color: var(--background);">
+            <option value="general">General Advice</option>
+            <option value="legal">Legal & Registration</option>
+            <option value="marketing">Marketing & Sales</option>
+            <option value="skills">Skill Development</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="forum-post-body">Content</label>
+          <textarea id="forum-post-body" placeholder="Describe your question or milestone details here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Publish Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODAL: RESOURCE VIEWER ==================== -->
+  <div id="resource-modal" class="modal-overlay" onclick="closeResourceModal(event)">
+    <div class="modal-content" style="max-width: 700px;" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeResourceModal()">&times;</span>
+      <h3 id="resource-modal-title" class="modal-title">Resource Title</h3>
+      
+      <!-- Container for dynamic resource content (Video player, Article body, or Worksheet form) -->
+      <div id="resource-modal-body" style="margin-top: 20px; max-height: 450px; overflow-y: auto; text-align: left;">
+        <!-- Loaded dynamically -->
+      </div>
+      
+      <div style="margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <span class="badge badge-indigo" id="resource-modal-badge">Category</span>
+        <button id="resource-modal-action-btn" class="btn btn-primary" onclick="markActiveResourceComplete()">Mark Completed & Earn 20 XP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
